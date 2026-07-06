@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* =====================================================================
+ * SIDDWELL — DOM consumption of the Design-Token Source layer.
+ * Values here MIRROR src/design/tokens.ts (the single source of truth).
+ * Tokens flow two ways:
+ *   1. @theme  → generates Tailwind utilities (bg-ink, text-accent, …)
+ *      and emits real CSS variables for the 3D/JS layer to read.
+ *   2. :root   → motion vocabulary as CSS custom properties, so plain
+ *      CSS transitions speak the same duration/easing language (§4.7).
+ * =================================================================== */
+
+@theme {
+  /* --- COLOR · INK register (cinematic) · §3.3 --- */
+  --color-ink: #0b0e12;
+  --color-ink-text: #f2efe7;
+  --color-ink-muted: #8a8d93;
+  --color-ink-depth: #12161c;
+
+  /* --- COLOR · BOND register (editorial) · §3.3 --- */
+  --color-bond: #f4f0e6;
+  --color-bond-text: #1a1610;
+  --color-bond-muted: #6b6355;
+  --color-bond-panel: #eae4d5;
+
+  /* --- COLOR · ACCENT (interactive only) · §3.3 --- */
+  --color-accent: #c87d2e;
+  --color-accent-hot: #d98f3e;
+}
+
+/* Font slots — real CSS variables (set by next/font in layout.tsx via the
+ * *-src variables). Fallback stacks keep type on-register even offline.
+ * §3.1: ui = grotesque, editorial = Didone, mono = IBM Plex Mono class. */
+:root {
+  --font-ui: var(--font-ui-src), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-editorial: var(--font-editorial-src), "Didot", "Bodoni MT", Georgia,
+    "Times New Roman", serif;
+  --font-mono: var(--font-mono-src), ui-monospace, "SF Mono", "Cascadia Mono",
+    Menlo, Consolas, monospace;
+
+  /* --- MOTION · duration bands (ms) · §4.7 --- */
+  --dur-quick: 160ms;
+  --dur-standard: 380ms;
+  --dur-slow: 760ms;
+  --dur-ambient: 2600ms;
+
+  /* --- MOTION · measured anchors · §4.7 --- */
+  --dur-nav: 300ms;
+  --dur-button-opacity: 150ms;
+  --dur-background: 600ms;
+  --dur-inner-transform: 200ms;
+  --dur-line-draw-short: 520ms;
+  --dur-line-draw-long: 3000ms;
+
+  /* --- MOTION · easing curves · §4.4 / §4.7 --- */
+  --ease-macro: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-quick: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-standard: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ambient: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Tailwind font utilities (font-ui / font-editorial / font-mono) that
+ * reference the real vars above. `inline` = don't re-emit the variable,
+ * just inline var() into the utility, so no self-reference loop. */
+@theme inline {
+  --font-ui: var(--font-ui);
+  --font-editorial: var(--font-editorial);
+  --font-mono: var(--font-mono);
+}
+
+/* =====================================================================
+ * REGISTER BASE STYLES
+ * A chapter/section declares its world with data-register; the two color
+ * registers are "never blended" (§3.3). Default page world is INK — the
+ * site opens cinematic (Ch0).
+ * =================================================================== */
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ink-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-register="ink"] {
+  background: var(--color-ink);
+  color: var(--color-ink-text);
+}
+
+[data-register="bond"] {
+  background: var(--color-bond);
+  color: var(--color-bond-text);
+}
+
+/* Accent is the site's only signal for "interactive" (§3.3, §6). */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Reduced motion is a first-class variant, not a disabled flag (§6, §8.9).
+ * Full designed behavior arrives with the motion layer; this is the base
+ * guard so nothing built on top ever animates against the user's wish. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
