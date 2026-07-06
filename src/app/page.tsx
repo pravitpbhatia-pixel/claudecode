@@ -346,12 +346,13 @@ export default function TokenSpecimen() {
           >
             Architecture ready
           </span>
-          <span
+          <a
+            href="/greybox"
             style={{ fontFamily: fontFamily.ui }}
-            className="text-[14px] text-ink-muted"
+            className="w-fit text-[14px] text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
           >
-            Next: Step 2 — Smooth Scroll (Lenis) + the progress bus (§8.8 layer 1).
-          </span>
+            Step 2 — Smooth Scroll (Lenis) + progress bus → open the greybox harness
+          </a>
         </footer>
       </div>
     </main>

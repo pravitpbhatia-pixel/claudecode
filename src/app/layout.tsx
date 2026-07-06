@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Bodoni_Moda, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { LenisProvider } from "@/lib/scroll/LenisProvider";
 
 /**
  * Font slots (Blueprint §3.1). These are class-accurate, freely-licensed
@@ -44,7 +45,9 @@ export default function RootLayout({
       lang="en"
       className={`${fontUI.variable} ${fontEditorial.variable} ${fontMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }

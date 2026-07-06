@@ -109,6 +109,27 @@ body {
   outline-offset: 3px;
 }
 
+/* =====================================================================
+ * LENIS SMOOTH SCROLL — required base CSS (§4.1).
+ * Lenis adds `.lenis` to <html>; these keep native scroll out of its way.
+ * =================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* Reduced motion is a first-class variant, not a disabled flag (§6, §8.9).
  * Full designed behavior arrives with the motion layer; this is the base
  * guard so nothing built on top ever animates against the user's wish. */
